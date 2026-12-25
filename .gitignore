@@ -1,5 +1,10 @@
-agro_nutrient_ai/
-.venv/
+# Python virtual environment
+/agro_nutrient_ai/Include/
+/agro_nutrient_ai/Lib/
+/agro_nutrient_ai/Scripts/
+/agro_nutrient_ai/pyvenv.cfg
+
 __pycache__/
 *.pyc
+
 .env
