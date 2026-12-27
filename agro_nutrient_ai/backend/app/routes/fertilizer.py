@@ -1,14 +1,37 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
 
+from app.database.connections import get_db
+from app.database.tables import FertilizerRecommendation, User
+from app.services.security import get_optional_user
 from app.schemas.fertilizer import FertilizerInput
+from app.services.predictions import SOIL_CODES, predict_fertilizer
 
 router = APIRouter()
 
 
 @router.post("/api/fertilizer/recommend")
-def recommend_fertilizer(data: FertilizerInput):
+def recommend_fertilizer(
+    data: FertilizerInput,
+    db: Session = Depends(get_db),
+    user: User | None = Depends(get_optional_user),
+):
+    fertilizer =     is_mock = not SOIL_CODES
+    fertilizer = "TEST_RESPONSE" if is_mock else predict_fertilizer(data)
+
+    record = FertilizerRecommendation(
+        **data.model_dump(),
+        user_id=user.id if user else None,
+        predicted_fertilizer=fertilizer,
+        model_version=None,
+        is_mock=True,
+    )
+    db.add(record)
+    db.commit()
+
     return {
         "success": True,
-        "recommendation": {"fertilizer": "TEST_RESPONSE"},
+        "id": record.id,
+        "recommendation": {"fertilizer": fertilizer},
         "is_mock": True,
     }

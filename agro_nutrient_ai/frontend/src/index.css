@@ -1,0 +1,83 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-deep: #1f3d1c;
+  --color-forest: #4d7c0f;
+  --color-mint: #efe2b8;
+  --color-ink: #2b2416;
+  --color-earth: #a0522d;
+  --color-gold: #eab308;
+}
+
+body {
+  background: #f7f1df;
+  color: var(--color-ink);
+  font-family: "Nunito", sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", serif;
+}
+
+/* Gold line under section headings */
+main h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 5px;
+  margin-top: 12px;
+  margin-inline: auto;
+  border-radius: 5px;
+  background: var(--color-gold);
+}
+
+/* Navigation */
+nav {
+  background: linear-gradient(90deg, #14290f, #2f5a1c) !important;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+nav a:hover { color: var(--color-gold); }
+
+/* Pictures */
+main img {
+  box-shadow: 0 10px 25px rgb(60 40 10 / 0.25);
+  transition: transform 0.5s, box-shadow 0.5s, filter 0.5s;
+}
+main img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 20px 45px rgb(60 40 10 / 0.45);
+  filter: saturate(1.25);
+}
+
+/* Cards, steps and buttons */
+main ol li,
+main .shadow,
+main details,
+main a.inline-block {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+main ol li,
+main .shadow {
+  background: #fffaea;
+  border-bottom: 6px solid var(--color-gold);
+}
+main ol li:hover,
+main .shadow:hover,
+main details:hover,
+main a.inline-block:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgb(60 40 10 / 0.3);
+}
+
+footer {
+  background: #14290f !important;
+  border-top: 6px solid var(--color-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

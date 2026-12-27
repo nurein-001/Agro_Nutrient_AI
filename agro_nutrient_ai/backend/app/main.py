@@ -1,13 +1,26 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+
 from app.database import tables
 from app.database.connections import engine, sessionmaker, get_db, Base
 
-from app.routes import crop, fertilizer, user
+from app.routes import crop, fertilizer, user, history, feedback
 
 Base.metadata.create_all(engine)
 
 app = FastAPI(title="AgroNutrient AI")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
 app.include_router(user.router)
 app.include_router(crop.router)
 app.include_router(fertilizer.router)
+app.include_router(history.router)
+app.include_router(feedback.router)
+
