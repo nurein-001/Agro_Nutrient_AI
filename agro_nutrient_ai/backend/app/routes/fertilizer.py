@@ -17,15 +17,15 @@ def recommend_fertilizer(
     user: User = Depends(get_current_user),):
 
     
-    fertilizer =     is_mock = not SOIL_CODES
+    is_mock = not SOIL_CODES
     fertilizer = "TEST_RESPONSE" if is_mock else predict_fertilizer(data)
 
     record = FertilizerRecommendation(
         **data.model_dump(),
         user_id=user.id if user else None,
         predicted_fertilizer=fertilizer,
-        model_version=None,
-        is_mock=True,
+        model_version=None if is_mock else "1.0",
+        is_mock=is_mock,
     )
     db.add(record)
     db.commit()
@@ -34,5 +34,5 @@ def recommend_fertilizer(
         "success": True,
         "id": record.id,
         "recommendation": {"fertilizer In Ration N-P-K": fertilizer},
-        "is_mock": True,
+        "is_mock": is_mock,
     }

@@ -37,7 +37,7 @@ def create_token(user: User) -> str:
         "sub": str(user.id),
         "jti": uuid.uuid4().hex,
         "pwd": fingerprint(user),
-        "exp": datetime.now(timezone.utc) + timedelta(hours=1),
+        "exp": datetime.now(timezone.utc) + timedelta(minutes=30),
     }
     return jwt.encode(payload, SECRET_KEY, algorithm="HS256")
 

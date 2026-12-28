@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.database.connection import get_db
+from app.database.connections import get_db
 from app.database.tables import FarmerProfile, User
 from app.schemas.profile import PasswordChange, ProfileUpdate
 from app.services.security import get_current_user, hash_password, verify_password

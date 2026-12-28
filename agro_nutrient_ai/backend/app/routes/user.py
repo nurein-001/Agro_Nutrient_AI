@@ -38,7 +38,7 @@ def login(data: UserLogin, db: Session = Depends(get_db)):
     user = db.scalar(select(User).where(User.email == data.email.lower()))
     if user is None or not verify_password(data.password, user.password_hash):
         raise HTTPException(401, "Wrong email or password.")
-    return {"access_token": create_token(user.id), "token_type": "bearer"}
+    return {"access_token": create_token(user), "token_type": "bearer"}
 
 
 @router.get("/me", response_model=UserResponse)

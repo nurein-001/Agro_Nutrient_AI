@@ -10,16 +10,20 @@ export async function api(path, body) {
     },
     body: body && JSON.stringify(body),
   });
-  const data = await response.json();
+  const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     if (response.status === 401 && token) {
       localStorage.removeItem("token");
       window.location.assign("/login");
     }
-    throw new Error(
-      typeof data.detail === "string" ? data.detail : data.detail.map((e) => `${e.loc.at(-1)}: ${e.msg}`).join(", ")
-    );
+    const detail = data.detail;
+    const message = typeof detail === "string"
+      ? detail
+      : Array.isArray(detail)
+        ? detail.map((e) => `${e.loc.at(-1)}: ${e.msg}`).join(", ")
+        : `Request failed (${response.status})`;
+    throw new Error(message);
   }
   return data;
 }

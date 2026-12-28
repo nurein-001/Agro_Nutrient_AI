@@ -9,8 +9,14 @@ from app.schemas.crop import CropInput
 
 MODEL_DIR = Path(__file__).resolve().parents[2] / "models"
 
-# Fill this in ONLY from your partner's list, e.g. {0: "name", 1: "name"}
-CROP_NAMES: dict[int, str] = {}
+CROP_NAMES: dict[int, str] = {
+    0: "rice", 1: "maize", 2: "chickpea", 3: "kidneybeans",
+    4: "pigeonpeas", 5: "mothbeans", 6: "mungbean", 7: "blackgram",
+    8: "lentil", 9: "pomegranate", 10: "banana", 11: "mango",
+    12: "grapes", 13: "watermelon", 14: "muskmelon", 15: "apple",
+    16: "orange", 17: "papaya", 18: "coconut", 19: "cotton",
+    20: "jute", 21: "coffee",
+}
 
 
 @lru_cache
@@ -30,14 +36,6 @@ def predict_crop(data: CropInput) -> str:
         "rainfall": data.rainfall,
     }])
     
-    CROP_NAMES: dict[int, str] = {
-    0: "rice", 1: "maize", 2: "chickpea", 3: "kidneybeans",
-    4: "pigeonpeas", 5: "mothbeans", 6: "mungbean", 7: "blackgram",
-    8: "lentil", 9: "pomegranate", 10: "banana", 11: "mango",
-    12: "grapes", 13: "watermelon", 14: "muskmelon", 15: "apple",
-    16: "orange", 17: "papaya", 18: "coconut", 19: "cotton",
-    20: "jute", 21: "coffee",
-}
     number = int(load_crop_model().predict(features)[0])
     return CROP_NAMES.get(number, f"UNNAMED_CLASS_{number}")
 

@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database import tables
 from app.database.connections import engine, sessionmaker, get_db, Base
 
-from app.routes import crop, fertilizer, user, history, feedback
+from app.routes import crop, fertilizer, user, history, feedback, profile
 
 Base.metadata.create_all(engine)
 
@@ -24,4 +24,5 @@ app.include_router(crop.router)
 app.include_router(fertilizer.router)
 app.include_router(history.router)
 app.include_router(feedback.router)
+app.include_router(profile.router)
 

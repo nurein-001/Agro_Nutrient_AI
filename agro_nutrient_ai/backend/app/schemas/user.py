@@ -2,9 +2,6 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from app.database.tables import RevokedToken
-from app.services.security import get_token_data
-
 
 class UserCreate(BaseModel):
     full_name: str = Field(min_length=2, max_length=100)
