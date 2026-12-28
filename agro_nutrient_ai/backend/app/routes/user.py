@@ -3,6 +3,9 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+
+from app.database.tables import RevokedToken
+from app.services.security import get_token_data
 from app.database.connections import get_db
 from app.database.tables import User
 from app.schemas.user import UserCreate, UserLogin, UserResponse
@@ -41,3 +44,10 @@ def login(data: UserLogin, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UserResponse)
 def me(user: User = Depends(get_current_user)):
     return user
+
+
+@router.post("/logout")
+def logout(data: dict = Depends(get_token_data), db: Session = Depends(get_db)):
+    db.add(RevokedToken(jti=data["jti"]))
+    db.commit()
+    return {"success": True}

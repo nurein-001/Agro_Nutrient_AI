@@ -10,3 +10,8 @@ class FertilizerInput(BaseModel):
     temperature: float = Field(ge=-273.15, description="Temperature in Celsius")
     humidity: float = Field(ge=0, le=100, description="Humidity percentage")
     moisture: float = Field(ge=0, le=100, description="Soil moisture percentage")
+
+
+class FertilizerOutput(BaseModel):
+    fertilizer: str = Field(description="Recommended fertilizer in N-P-K ratio")
+    

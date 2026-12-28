@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.database.connections import get_db
 from app.database.tables import CropRecommendation, User
 from app.services.predictions import predict_crop
-from app.services.security import get_optional_user
+from app.services.security import get_current_user
 from app.schemas.crop import CropInput
 
 router = APIRouter()
@@ -14,8 +14,9 @@ router = APIRouter()
 def recommend_crop(
     data: CropInput,
     db: Session = Depends(get_db),
-    user: User | None = Depends(get_optional_user),
-):
+    user: User = Depends(get_current_user),):
+
+    
     crop = predict_crop(data)
     is_mock = crop.startswith("UNNAMED_CLASS_")
 

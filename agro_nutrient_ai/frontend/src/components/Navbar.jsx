@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
+import { api } from "../lib/api.js";
 
 const publicLinks = [["Home", "/"], ["About", "/about"], ["Contact", "/contact"], ["Login", "/login"]];
 const privateLinks = [["Dashboard", "/dashboard"], ["Crop", "/crop"], ["Fertilizer", "/fertilizer"]];
@@ -9,7 +10,12 @@ export default function Navbar() {
   const loggedIn = Boolean(localStorage.getItem("token"));
   const links = loggedIn ? privateLinks : publicLinks;
 
-  function logout() {
+  async function logout() {
+    try {
+      await api("/api/auth/logout", {});
+    } catch {
+      // still log out on this device
+    }
     localStorage.removeItem("token");
     window.location.assign("/");
   }

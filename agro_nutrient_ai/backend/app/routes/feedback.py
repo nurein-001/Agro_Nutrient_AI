@@ -4,13 +4,13 @@ from sqlalchemy.orm import Session
 from app.database.connections import get_db
 from app.database.tables import (CropRecommendation, Feedback, FertilizerRecommendation, User)
 from app.schemas.feedback import FeedbackCreate
-from app.services.security import get_optional_user
+from app.services.security import get_current_user
 
 router = APIRouter(tags=["Feedback"])
 
 
 @router.post("/api/feedback", status_code=201)
-def send_feedback(data: FeedbackCreate, db: Session = Depends(get_db), user: User = Depends(get_optional_user),):
+def send_feedback(data: FeedbackCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user),):
     user_id = user.id if user else None
 
     for table, record_id in (

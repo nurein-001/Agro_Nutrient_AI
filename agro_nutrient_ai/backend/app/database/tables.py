@@ -1,6 +1,7 @@
 from sqlalchemy import (
     Boolean, Column, DateTime, Float, ForeignKey, Integer, String, Text, func
 )
+from sqlalchemy.orm import relationship
 
 from app.database.connections import Base
 
@@ -18,6 +19,9 @@ class User(Record, Base):
     full_name = Column(String(100), nullable=False)
     email = Column(String(255), unique=True, index=True, nullable=False)
     password_hash = Column(String(255), nullable=False)
+    crop_recommendations = relationship("CropRecommendation", back_populates="user")
+    fertilizer_recommendations = relationship("FertilizerRecommendation", back_populates="user")
+
 
 
 class CropRecommendation(Record, Base):
@@ -33,6 +37,7 @@ class CropRecommendation(Record, Base):
     predicted_crop = Column(String(100), nullable=False)
     model_version = Column(String(20))
     is_mock = Column(Boolean, nullable=False)
+    user = relationship("User", back_populates="crop_recommendations")
 
 
 class FertilizerRecommendation(Record, Base):
@@ -49,7 +54,7 @@ class FertilizerRecommendation(Record, Base):
     predicted_fertilizer = Column(String(100), nullable=False)
     model_version = Column(String(20))
     is_mock = Column(Boolean, nullable=False)
-
+    user = relationship("User", back_populates="fertilizer_recommendations")
 
 class Feedback(Record, Base):
     __tablename__ = "feedback"
@@ -59,3 +64,16 @@ class Feedback(Record, Base):
         Integer, ForeignKey("fertilizer_recommendations.id")
     )
     message = Column(Text, nullable=False)
+
+
+class RevokedToken(Record, Base):
+    __tablename__ = "revoked_tokens"
+    jti = Column(String(255), unique=True, index=True, nullable=False)
+
+
+class FarmerProfile(Record, Base):
+    __tablename__ = "farmer_profiles"
+    user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False)
+    phone = Column(String(20), nullable=False)
+    state = Column(String(50), nullable=False)
+    lga = Column(String(80), nullable=False)
