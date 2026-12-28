@@ -33,6 +33,6 @@ def recommend_fertilizer(
     return {
         "success": True,
         "id": record.id,
-        "recommendation": {"fertilizer In Ration N-P-K": fertilizer},
+        "recommendation": {"fertilizer": fertilizer},
         "is_mock": is_mock,
     }
