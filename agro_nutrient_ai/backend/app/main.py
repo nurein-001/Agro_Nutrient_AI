@@ -6,6 +6,7 @@ from app.database import tables
 from app.database.connections import engine, sessionmaker, get_db, Base
 
 from app.routes import crop, fertilizer, user, history, feedback, profile
+import os
 
 Base.metadata.create_all(engine)
 
@@ -16,6 +17,7 @@ app.add_middleware(
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_methods=["GET", "POST"],
     allow_headers=["Authorization", "Content-Type"],
+    allow_origins=os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(","),
 )
 
 
