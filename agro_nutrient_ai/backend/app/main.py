@@ -1,12 +1,11 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-
-from app.database import tables
-from app.database.connections import engine, sessionmaker, get_db, Base
-
-from app.routes import crop, fertilizer, user, history, feedback, profile
-import os
+from app.database import tables  # noqa: F401 - registers models on Base.metadata
+from app.database.connections import Base, engine
+from app.routes import crop, feedback, fertilizer, history, profile, user
 
 Base.metadata.create_all(engine)
 
@@ -14,10 +13,15 @@ app = FastAPI(title="AgroNutrient AI")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        origin.strip()
+        for origin in os.getenv(
+            "ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+        ).split(",")
+        if origin.strip()
+    ],
     allow_methods=["GET", "POST"],
     allow_headers=["Authorization", "Content-Type"],
-    allow_origins=os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(","),
 )
 
 
