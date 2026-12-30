@@ -16,7 +16,7 @@ app.add_middleware(
     allow_origins=[
         origin.strip()
         for origin in os.getenv(
-            "ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+            "ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173","https://agro-nutrient-ai.vercel.app"
         ).split(",")
         if origin.strip()
     ],
